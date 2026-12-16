@@ -1,5 +1,7 @@
 # Webhook Barrelman
 
+<a href="#contributors"><img src="https://img.shields.io/badge/all_contributors-0-orange.svg?style=flat-square" alt="All Contributors"></a>
+
 POSTs (or PUTs) each alert as a JSON body to a configured URL — for chat systems, incident tools, automation endpoints, or anything that accepts webhooks.
 
 Request headers: `Content-Type: application/json`, your custom `headers`, and — when a `secret` is set — `X-HarborMaster-Signature: <hex HMAC-SHA256 of the raw body>`.
@@ -84,3 +86,16 @@ Built by `cmd/tools/buildplugins` into `plugins/barrelmen/<os>/<arch>/webhook.hb
 - **Message templates:** the reserved `template` connection key (same editor) replaces the alert `body` field with a Go `text/template` rendering over the alert fields (`.Title`, `.Severity`, `.Domain`, `.Labels.scope`, …) — see the [Barrelmen documentation](../../../docs/barrelmen.md#message-templates). The rest of the JSON payload is unchanged.
 - Requests time out after 30s; the host retries a failed delivery once.
 - The secret and any credential headers are stored write-only (redacted in API responses).
+
+
+## Contributors
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
